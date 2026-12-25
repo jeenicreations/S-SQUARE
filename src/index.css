@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #09090b;
+    color: #f4f4f5;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(34, 211, 238, 0.45);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: rgba(15, 15, 20, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-card {
+    background: linear-gradient(
+      145deg,
+      rgba(22, 22, 30, 0.76) 0%,
+      rgba(12, 12, 17, 0.84) 100%
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    border-color: rgba(34, 211, 238, 0.32);
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.55),
+      0 0 24px rgba(34, 211, 238, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+
+  .glass-input {
+    background: rgba(10, 10, 14, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    @apply text-zinc-100 placeholder-zinc-500 transition-all duration-200 focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-500/20;
+  }
+
+  .neon-btn {
+    background: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+    box-shadow: 0 4px 20px rgba(34, 211, 238, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    @apply text-white font-medium transition-all duration-200 hover:brightness-110 active:scale-[0.98];
+  }
+}
+
+.ambient-bg {
+  background-image:
+    radial-gradient(ellipse 60% 40% at 15% -5%, rgba(34, 211, 238, 0.12), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 85% 5%, rgba(99, 102, 241, 0.14), transparent 65%),
+    radial-gradient(ellipse 45% 40% at 50% 100%, rgba(34, 211, 238, 0.06), transparent 70%);
+}
+
+.bg-grid-pattern {
+  background-size: 42px 42px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
